@@ -1,0 +1,58 @@
+/* Shared styles. System fonts only; no external requests. */
+:root { color-scheme: light dark; --bg:#FBF7F0; --ink:#2F241D; --surface:#FFFFFF; --accent:#C98A2E; --link:#794B12; --muted:#695B4F; --line:#D9CBB8; --soft:#F3E7D3; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:1rem; line-height:1.7; }
+a { color:var(--link); text-decoration-thickness:.08em; text-underline-offset:.22em; }
+a:hover { text-decoration-thickness:.15em; }
+a:focus-visible, button:focus-visible { outline:3px solid var(--link); outline-offset:5px; border-radius:3px; }
+.wrap { width:min(100% - 3rem,1100px); margin-inline:auto; }
+.site-header { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding-block:2rem; border-bottom:1px solid var(--line); }
+.brand { color:var(--ink); text-decoration:none; font:700 1.35rem/1.4 Georgia,"Times New Roman",serif; }
+.brand span, .site-footer p span { display:block; color:var(--muted); font:400 .8rem/1.6 system-ui,sans-serif; margin-top:.25rem; }
+nav { display:flex; flex-wrap:wrap; gap:.35rem 1.25rem; }
+nav a { display:inline-block; padding-block:.5rem; font-size:.9rem; }
+nav a[aria-current="page"] { color:var(--ink); font-weight:700; }
+h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; line-height:1.2; font-weight:400; text-wrap:balance; }
+h1 { font-size:clamp(2.5rem,5.6vw,4.5rem); margin:.6rem 0 1.4rem; letter-spacing:-.035em; }
+h2 { font-size:1.65rem; margin:0 0 1rem; }
+h3 { font-size:1.35rem; }
+p { margin:0 0 1rem; }
+.hero { display:grid; grid-template-columns:1.2fr 1fr; gap:4rem; align-items:center; padding-block:5rem; }
+.eyebrow { color:var(--muted); font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+.intro { font-size:1.15rem; line-height:1.8; max-width:42rem; }
+.store-button { margin-top:1rem; padding:1rem 1.4rem; border:1px solid var(--ink); border-radius:.65rem; background:var(--ink); color:var(--bg); font:600 1rem system-ui,sans-serif; opacity:1; }
+.small { color:var(--muted); font-size:.8rem; margin-top:.8rem; }
+code { font-size:.85em; overflow-wrap:anywhere; }
+.letter { background:var(--surface); padding:2.5rem; border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:.4rem 2.5rem .4rem .4rem; box-shadow:0 12px 35px #2F241D08; }
+.letter-mark { display:block; color:var(--link); font:2.7rem Georgia,serif; margin-bottom:1rem; }
+.letter-copy { font:1.6rem/1.65 Georgia,"Times New Roman",serif; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:1rem; padding:1.7rem; }
+.number { display:block; color:var(--link); font-size:.8rem; margin-bottom:1.5rem; }
+.card h2 { font-size:1.45rem; }
+.closing { margin-block:3rem; padding:2.5rem 1.5rem; text-align:center; background:var(--soft); border-radius:1rem; }
+.reading { max-width:720px; margin:3.5rem auto 5rem; }
+.reading h1 { font-size:clamp(2.5rem,6vw,3.6rem); }
+.contact { margin-block:2rem 3rem; }
+.email, .meta { overflow-wrap:anywhere; }
+.email { font-family:ui-monospace,monospace; }
+.faq article { padding-block:1.4rem; border-top:1px solid var(--line); }
+.faq h3 { margin:0 0 1rem; }
+.policy h2 { margin-top:2.5rem; }
+.policy li { margin-bottom:.7rem; }
+.policy ul { padding-left:1.4rem; }
+.meta { color:var(--muted); font-size:.9rem; margin-bottom:2rem; }
+.site-footer { border-top:1px solid var(--line); padding-block:2rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; }
+.site-footer p { margin:0; font-size:.9rem; }
+.skip-link { position:absolute; top:-8rem; left:1rem; padding:.75rem 1rem; background:var(--surface); z-index:2; }
+.skip-link:focus { top:1rem; }
+@media (max-width:760px) {
+ .site-header,.site-footer { align-items:flex-start; flex-direction:column; gap:.8rem; }
+ .hero { grid-template-columns:1fr; gap:2rem; padding-block:3rem; }
+ .cards { grid-template-columns:1fr; }
+ .letter { padding:1.75rem; }
+ .reading { margin-top:2.5rem; }
+}
+@media (prefers-color-scheme:dark) {
+ :root { --bg:#211C18; --ink:#F6EBDD; --surface:#2D2621; --accent:#C98A2E; --link:#E7B76B; --muted:#CFBFAE; --line:#675544; --soft:#382D21; }
+}
